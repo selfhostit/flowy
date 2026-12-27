@@ -140,8 +140,9 @@
         class="rounded-full px-3 py-1 text-xs font-semibold {s.regular
           ? 'bg-fertile-100 text-fertile-700 dark:bg-fertile-500/20 dark:text-fertile-500'
           : 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'}"
-        >{s.regular ? 'Regular' : 'Irregular'}</span
       >
+        {s.regular ? 'Regular' : 'Irregular'}
+      </span>
     </div>
 
     <div class="relative flex h-32 items-end gap-1.5" aria-hidden="true">
@@ -198,21 +199,21 @@
       >
         {#if c.fertile && c.fertile.end >= tracker.now}
           <div class="flex items-center justify-between gap-3 text-sm">
-            <span class="flex items-center gap-2"
-              ><span class="size-2.5 rounded-full bg-fertile-500"></span>Fertile window</span
-            >
-            <span class="text-zinc-500"
-              >{short(c.fertile.start)} – {short(c.fertile.end)} · {inDays(c.fertile.start)}</span
-            >
+            <span class="flex items-center gap-2">
+              <span class="size-2.5 rounded-full bg-fertile-500"></span>Fertile window
+            </span>
+            <span class="text-zinc-500">
+              {short(c.fertile.start)} – {short(c.fertile.end)} · {inDays(c.fertile.start)}
+            </span>
           </div>
         {/if}
         <div class="flex items-center justify-between gap-3 text-sm">
-          <span class="flex items-center gap-2 font-medium"
-            ><span class="size-2.5 rounded-full bg-brand-500"></span>Period</span
-          >
-          <span class="text-zinc-500"
-            >{short(c.period.start)} – {short(c.period.end)} · {inDays(c.period.start)}</span
-          >
+          <span class="flex items-center gap-2 font-medium">
+            <span class="size-2.5 rounded-full bg-brand-500"></span>Period
+          </span>
+          <span class="text-zinc-500">
+            {short(c.period.start)} – {short(c.period.end)} · {inDays(c.period.start)}
+          </span>
         </div>
       </div>
     {/each}

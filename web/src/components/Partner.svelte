@@ -155,34 +155,38 @@
                 <span
                   class="text-[10px] text-zinc-400 {d.day === now
                     ? 'font-bold text-brand-600'
-                    : ''}">{formatDay(d.day, { weekday: 'narrow' })}</span
+                    : ''}"
                 >
+                  {formatDay(d.day, { weekday: 'narrow' })}
+                </span>
                 <span
                   class="flex size-9 items-center justify-center rounded-full text-sm font-medium {d.kind
                     ? kindStyle[d.kind]
                     : ''} {d.day === now
                     ? 'ring-2 ring-zinc-900 ring-offset-2 dark:ring-white dark:ring-offset-zinc-900'
                     : ''}"
-                  title={d.kind ?? ''}>{formatDay(d.day, { day: 'numeric' })}</span
+                  title={d.kind ?? ''}
                 >
+                  {formatDay(d.day, { day: 'numeric' })}
+                </span>
               </div>
             {/each}
           </div>
           <div class="flex flex-wrap gap-x-4 gap-y-1 px-1 text-xs text-zinc-500">
-            <span class="flex items-center gap-1.5"
-              ><span class="size-2.5 rounded-full bg-brand-500"></span>Period</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><span class="size-2.5 rounded-full border border-dashed border-brand-400"
-              ></span>Expected</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><span class="size-2.5 rounded-full bg-fertile-100 dark:bg-fertile-500/30"
-              ></span>Fertile</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><span class="size-2.5 rounded-full bg-fertile-500"></span>Ovulation</span
-            >
+            <span class="flex items-center gap-1.5">
+              <span class="size-2.5 rounded-full bg-brand-500"></span>Period
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-2.5 rounded-full border border-dashed border-brand-400"
+              ></span>Expected
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-2.5 rounded-full bg-fertile-100 dark:bg-fertile-500/30"
+              ></span>Fertile
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-2.5 rounded-full bg-fertile-500"></span>Ovulation
+            </span>
           </div>
         </section>
       {/if}

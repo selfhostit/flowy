@@ -123,8 +123,10 @@
             stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
-            aria-hidden="true"><path d={t.icon} /></svg
+            aria-hidden="true"
           >
+            <path d={t.icon} />
+          </svg>
           {t.label}
         </a>
       {/each}

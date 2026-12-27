@@ -144,33 +144,27 @@
     </p>
   </div>
   <div class="grid grid-cols-2 gap-3">
-    <label
-      >Cycle length (days)<input
-        type="number"
-        min="15"
-        max="60"
-        bind:value={cycleLength}
-        required
-      /></label
-    >
-    <label
-      >Period length (days)<input
+    <label>
+      Cycle length (days)<input type="number" min="15" max="60" bind:value={cycleLength} required />
+    </label>
+    <label>
+      Period length (days)<input
         type="number"
         min="1"
         max="15"
         bind:value={periodLength}
         required
-      /></label
-    >
+      />
+    </label>
   </div>
   <label>
     Days from ovulation to period
     <input type="number" min="7" max="20" bind:value={lutealLength} required />
-    <span class="font-normal text-zinc-500"
-      >{tracker.analysis.lutealLearned
+    <span class="font-normal text-zinc-500">
+      {tracker.analysis.lutealLearned
         ? `Flowy has learned ${tracker.analysis.lutealLength} days from your temperatures.`
-        : '14 for most people. Flowy learns yours if you log your temperature each morning.'}</span
-    >
+        : '14 for most people. Flowy learns yours if you log your temperature each morning.'}
+    </span>
   </label>
   <button class="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
   {#if message}<p class="text-sm text-zinc-500" role="status">{message}</p>{/if}
@@ -247,48 +241,50 @@
     {#if settingPin}
       <form class="flex flex-col gap-3" onsubmit={savePin}>
         <div class="grid grid-cols-2 gap-3">
-          <label
-            >New PIN<input
+          <label>
+            New PIN<input
               type="password"
               inputmode="numeric"
               autocomplete="new-password"
               maxlength="8"
               bind:value={pin}
               required
-            /></label
-          >
-          <label
-            >Repeat it<input
+            />
+          </label>
+          <label>
+            Repeat it<input
               type="password"
               inputmode="numeric"
               autocomplete="new-password"
               maxlength="8"
               bind:value={pinAgain}
               required
-            /></label
-          >
+            />
+          </label>
         </div>
         <div class="flex gap-3">
           <button class="btn-primary flex-1">Save PIN</button>
-          <button type="button" class="btn-secondary flex-1" onclick={() => (settingPin = false)}
-            >Cancel</button
-          >
+          <button type="button" class="btn-secondary flex-1" onclick={() => (settingPin = false)}>
+            Cancel
+          </button>
         </div>
       </form>
     {:else if lock.saved}
       <div class="flex gap-3">
         <button
           class="btn-secondary flex-1"
-          onclick={() => ((settingPin = true), (pinMessage = ''))}>Change PIN</button
+          onclick={() => ((settingPin = true), (pinMessage = ''))}
         >
-        <button class="btn-secondary flex-1" onclick={() => ((pinMessage = ''), lock.forget())}
-          >Turn off</button
-        >
+          Change PIN
+        </button>
+        <button class="btn-secondary flex-1" onclick={() => ((pinMessage = ''), lock.forget())}>
+          Turn off
+        </button>
       </div>
     {:else}
-      <button class="btn-secondary" onclick={() => ((settingPin = true), (pinMessage = ''))}
-        >Set a PIN</button
-      >
+      <button class="btn-secondary" onclick={() => ((settingPin = true), (pinMessage = ''))}>
+        Set a PIN
+      </button>
     {/if}
     {#if pinMessage}<p class="text-sm text-zinc-500" role="status">{pinMessage}</p>{/if}
   </section>
@@ -305,17 +301,17 @@
     </p>
   </div>
   <div class="flex gap-3">
-    <button class="btn-secondary flex-1" onclick={() => download(exportCsv(tracker.logs.values()))}
-      >Export</button
-    >
-    <label class="btn-secondary flex-1 cursor-pointer text-center"
-      >Import<input
+    <button class="btn-secondary flex-1" onclick={() => download(exportCsv(tracker.logs.values()))}>
+      Export
+    </button>
+    <label class="btn-secondary flex-1 cursor-pointer text-center">
+      Import<input
         class="sr-only"
         type="file"
         accept=".csv,.tsv,.txt,.json,text/csv,application/json"
         onchange={pick}
-      /></label
-    >
+      />
+    </label>
   </div>
   {#if importing}
     {@const d = importing.days}
@@ -353,9 +349,9 @@
     <p class="text-zinc-600 dark:text-zinc-400">
       Signed in as {user.name || user.email}{session.isOwner ? ' (owner)' : ''}.
     </p>
-    <button class="btn-secondary shrink-0 px-3 py-2 text-sm" onclick={() => signOut()}
-      >{loseUnsent && tracker.unsynced ? 'Sign out anyway' : 'Sign out'}</button
-    >
+    <button class="btn-secondary shrink-0 px-3 py-2 text-sm" onclick={() => signOut()}>
+      {loseUnsent && tracker.unsynced ? 'Sign out anyway' : 'Sign out'}
+    </button>
   </div>
   <div class="flex flex-wrap gap-2">
     {#if session.isOwner}
@@ -378,19 +374,19 @@
         server.
       </p>
       <div class="flex gap-3">
-        <button class="btn-primary flex-1" onclick={() => signOut(true)}
-          >{loseUnsent && tracker.unsynced
-            ? 'Sign out everywhere anyway'
-            : 'Sign out everywhere'}</button
-        >
+        <button class="btn-primary flex-1" onclick={() => signOut(true)}>
+          {loseUnsent && tracker.unsynced ? 'Sign out everywhere anyway' : 'Sign out everywhere'}
+        </button>
         <button class="btn-secondary flex-1" onclick={() => (askEverywhere = false)}>Cancel</button>
       </div>
     </div>
   {:else}
     <button
       class="self-start text-zinc-600 underline dark:text-zinc-400"
-      onclick={() => (askEverywhere = true)}>Lost a phone? Sign out on all devices</button
+      onclick={() => (askEverywhere = true)}
     >
+      Lost a phone? Sign out on all devices
+    </button>
   {/if}
   {#if signOutError}<p class="text-red-600 dark:text-red-400" role="alert">{signOutError}</p>{/if}
   {#if session.isOwner}

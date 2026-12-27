@@ -114,9 +114,9 @@
           {#if n}Cycle day {n} ·{' '}{/if}<span class="capitalize">{chance}</span> chance of pregnancy
         </p>
       </div>
-      <button class="text-2xl leading-none text-zinc-400" aria-label="Close" onclick={onclose}
-        >×</button
-      >
+      <button class="text-2xl leading-none text-zinc-400" aria-label="Close" onclick={onclose}>
+        ×
+      </button>
     </header>
 
     {#if future}
@@ -131,8 +131,10 @@
             <button
               class="chip"
               aria-pressed={flow === f.value}
-              onclick={() => (flow = flow === f.value ? '' : f.value)}>🩸 {f.label}</button
+              onclick={() => (flow = flow === f.value ? '' : f.value)}
             >
+              🩸 {f.label}
+            </button>
           {/each}
         </div>
       </section>
@@ -144,21 +146,29 @@
             <button
               class="chip"
               aria-pressed={picked.includes(s.value)}
-              onclick={() => (picked = toggle(picked, s.value))}>{s.icon} {s.label}</button
+              onclick={() => (picked = toggle(picked, s.value))}
             >
+              {s.icon}
+              {s.label}
+            </button>
           {/each}
           {#each yours as s (s.label.toLowerCase())}
             <button
               class="chip"
               aria-pressed={custom.some((c) => same(c, s))}
-              onclick={() => toggleCustom(s)}>{s.icon} {s.label}</button
+              onclick={() => toggleCustom(s)}
             >
+              {s.icon}
+              {s.label}
+            </button>
           {/each}
           {#if !adding}
             <button
               class="chip border-dashed text-zinc-500 dark:text-zinc-400"
-              onclick={() => (adding = true)}>＋ Add your own</button
+              onclick={() => (adding = true)}
             >
+              ＋ Add your own
+            </button>
           {/if}
         </div>
         {#if adding}
@@ -177,8 +187,10 @@
                   role="radio"
                   aria-checked={newIcon === icon}
                   aria-label={icon}
-                  onclick={() => (newIcon = icon)}>{icon}</button
+                  onclick={() => (newIcon = icon)}
                 >
+                  {icon}
+                </button>
               {/each}
             </div>
             <div class="flex gap-2">
@@ -194,9 +206,9 @@
             </div>
             <div class="flex items-center justify-between text-xs text-zinc-500">
               <span>It stays in your list for other days.</span>
-              <button type="button" class="font-semibold" onclick={() => (adding = false)}
-                >Cancel</button
-              >
+              <button type="button" class="font-semibold" onclick={() => (adding = false)}>
+                Cancel
+              </button>
             </div>
           </form>
         {/if}
@@ -209,8 +221,11 @@
             <button
               class="chip"
               aria-pressed={feelings.includes(m.value)}
-              onclick={() => (feelings = toggle(feelings, m.value))}>{m.icon} {m.label}</button
+              onclick={() => (feelings = toggle(feelings, m.value))}
             >
+              {m.icon}
+              {m.label}
+            </button>
           {/each}
         </div>
       </section>
@@ -221,23 +236,26 @@
           <button
             class="chip"
             aria-pressed={sex === 'protected'}
-            onclick={() => (sex = sex === 'protected' ? '' : 'protected')}>🛡️ Protected sex</button
+            onclick={() => (sex = sex === 'protected' ? '' : 'protected')}
           >
+            🛡️ Protected sex
+          </button>
           <button
             class="chip"
             aria-pressed={sex === 'unprotected'}
             onclick={() => (sex = sex === 'unprotected' ? '' : 'unprotected')}
-            >❤️ Unprotected sex</button
           >
-          <button class="chip" aria-pressed={pill} onclick={() => (pill = !pill)}
-            >💊 Took pill</button
-          >
+            ❤️ Unprotected sex
+          </button>
+          <button class="chip" aria-pressed={pill} onclick={() => (pill = !pill)}>
+            💊 Took pill
+          </button>
         </div>
       </section>
 
       <div class="grid grid-cols-2 gap-3">
-        <label
-          >Temperature (°C)
+        <label>
+          Temperature (°C)
           <input
             type="number"
             inputmode="decimal"
@@ -247,8 +265,8 @@
             bind:value={temperature}
           />
         </label>
-        <label
-          >Weight
+        <label>
+          Weight
           <input
             type="number"
             inputmode="decimal"
