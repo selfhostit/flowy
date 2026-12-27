@@ -87,18 +87,20 @@
     </p>
     {#if error}<p class="text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}
     <div class="flex gap-3">
-      <button class="btn-primary flex-1" disabled={busy}
-        >{busy ? 'Saving…' : 'Save password'}</button
-      >
-      <button type="button" class="btn-secondary flex-1" onclick={() => (open = false)}
-        >Cancel</button
-      >
+      <button class="btn-primary flex-1" disabled={busy}>
+        {busy ? 'Saving…' : 'Save password'}
+      </button>
+      <button type="button" class="btn-secondary flex-1" onclick={() => (open = false)}>
+        Cancel
+      </button>
     </div>
   </form>
 {:else}
   <button
     class="btn-secondary px-3 py-2 text-sm"
-    onclick={() => ((open = true), (done = false), (error = ''))}>Change password</button
+    onclick={() => ((open = true), (done = false), (error = ''))}
   >
+    Change password
+  </button>
 {/if}
 {#if done}<p class="w-full text-zinc-500" role="status">Your password is changed.</p>{/if}

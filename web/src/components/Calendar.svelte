@@ -55,13 +55,13 @@
 </script>
 
 <header class="flex items-center justify-between">
-  <button class="btn-secondary size-10 p-0" aria-label="Previous month" onclick={() => shift(-1)}
-    >‹</button
-  >
+  <button class="btn-secondary size-10 p-0" aria-label="Previous month" onclick={() => shift(-1)}>
+    ‹
+  </button>
   <h1 class="text-xl font-bold">{formatDay(month, { month: 'long', year: 'numeric' })}</h1>
-  <button class="btn-secondary size-10 p-0" aria-label="Next month" onclick={() => shift(1)}
-    >›</button
-  >
+  <button class="btn-secondary size-10 p-0" aria-label="Next month" onclick={() => shift(1)}>
+    ›
+  </button>
 </header>
 
 <section
@@ -101,16 +101,16 @@
 {#if error}<p class="text-center text-sm text-red-600" role="alert">{error}</p>{/if}
 
 <section class="card grid grid-cols-2 gap-3 text-sm">
-  <span class="flex items-center gap-2"
-    ><span class="size-4 rounded-full bg-brand-500"></span> Period</span
-  >
-  <span class="flex items-center gap-2"
-    ><span class="size-4 rounded-full border-2 border-dashed border-brand-400"></span> Predicted period</span
-  >
-  <span class="flex items-center gap-2"
-    ><span class="size-4 rounded-full bg-fertile-100 dark:bg-fertile-500/20"></span> Fertile window</span
-  >
-  <span class="flex items-center gap-2"
-    ><span class="size-4 rounded-full bg-fertile-500"></span> Ovulation</span
-  >
+  <span class="flex items-center gap-2">
+    <span class="size-4 rounded-full bg-brand-500"></span> Period
+  </span>
+  <span class="flex items-center gap-2">
+    <span class="size-4 rounded-full border-2 border-dashed border-brand-400"></span> Predicted period
+  </span>
+  <span class="flex items-center gap-2">
+    <span class="size-4 rounded-full bg-fertile-100 dark:bg-fertile-500/20"></span> Fertile window
+  </span>
+  <span class="flex items-center gap-2">
+    <span class="size-4 rounded-full bg-fertile-500"></span> Ovulation
+  </span>
 </section>

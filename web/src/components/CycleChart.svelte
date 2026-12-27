@@ -97,9 +97,9 @@
           · day {selected - cycle.start + 1} of {length}
         </p>
       </div>
-      <span class="rounded-full px-3 py-1 text-xs font-semibold {chanceStyle[chance]}"
-        >{chance === 'low' ? 'Low' : chance === 'medium' ? 'Medium' : 'High'} chance</span
-      >
+      <span class="rounded-full px-3 py-1 text-xs font-semibold {chanceStyle[chance]}">
+        {chance === 'low' ? 'Low' : chance === 'medium' ? 'Medium' : 'High'} chance
+      </span>
     </div>
 
     <svg
@@ -141,8 +141,10 @@
           x={x(ovulation)}
           y={top - 6}
           text-anchor="middle"
-          class="fill-fertile-700 text-[9px] font-semibold dark:fill-fertile-500">Ovulation</text
+          class="fill-fertile-700 text-[9px] font-semibold dark:fill-fertile-500"
         >
+          Ovulation
+        </text>
       {/if}
 
       <!-- the days, coloured like the calendar -->
@@ -186,16 +188,15 @@
 
     <div class="flex items-center justify-between gap-3 text-xs text-zinc-500">
       <span class="flex flex-wrap gap-x-3 gap-y-1">
-        <span class="flex items-center gap-1"
-          ><span class="size-2.5 rounded-full bg-brand-500"></span>Period</span
-        >
-        <span class="flex items-center gap-1"
-          ><span class="size-2.5 rounded-full bg-fertile-100 dark:bg-fertile-500/30"
-          ></span>Fertile</span
-        >
-        <span class="flex items-center gap-1"
-          ><span class="size-2.5 rounded-full bg-fertile-500"></span>Ovulation</span
-        >
+        <span class="flex items-center gap-1">
+          <span class="size-2.5 rounded-full bg-brand-500"></span>Period
+        </span>
+        <span class="flex items-center gap-1">
+          <span class="size-2.5 rounded-full bg-fertile-100 dark:bg-fertile-500/30"></span>Fertile
+        </span>
+        <span class="flex items-center gap-1">
+          <span class="size-2.5 rounded-full bg-fertile-500"></span>Ovulation
+        </span>
       </span>
       <button
         class="shrink-0 font-semibold text-brand-600 dark:text-brand-400"

@@ -65,8 +65,10 @@
     <div class="flex items-center gap-4">
       <span
         class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-fertile-500 text-2xl shadow-md"
-        aria-hidden="true">🧠</span
+        aria-hidden="true"
       >
+        🧠
+      </span>
       <div>
         <h2 class="font-semibold">How well do you know {name}’s cycle?</h2>
         <p class="text-sm text-zinc-500">

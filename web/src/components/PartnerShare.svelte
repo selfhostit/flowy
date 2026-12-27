@@ -106,8 +106,10 @@
   <div class="flex items-start gap-3">
     <span
       class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xl dark:bg-brand-500/15"
-      aria-hidden="true">💞</span
+      aria-hidden="true"
     >
+      💞
+    </span>
     <div>
       <h2 class="font-semibold">Share with your partner</h2>
       <p class="text-sm text-zinc-500">
@@ -140,9 +142,9 @@
       class="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 pl-3 dark:border-zinc-700 dark:bg-zinc-800/60"
     >
       <span class="min-w-0 flex-1 truncate text-sm text-zinc-600 dark:text-zinc-300">{link}</span>
-      <button class="btn-secondary shrink-0 px-3 py-2 text-sm" onclick={copy}
-        >{copied ? 'Copied ✓' : 'Copy'}</button
-      >
+      <button class="btn-secondary shrink-0 px-3 py-2 text-sm" onclick={copy}>
+        {copied ? 'Copied ✓' : 'Copy'}
+      </button>
       {#if canShare}
         <button class="btn-primary shrink-0 px-3 py-2 text-sm" onclick={send}>Send</button>
       {/if}
@@ -151,8 +153,9 @@
     <label class="flex-row items-center justify-between gap-4 font-normal">
       <span>
         Also share today’s moods and symptoms
-        <span class="block text-xs text-zinc-500">Adds a “How are they feeling?” question too.</span
-        >
+        <span class="block text-xs text-zinc-500">
+          Adds a “How are they feeling?” question too.
+        </span>
       </span>
       <input
         type="checkbox"
@@ -163,17 +166,19 @@
     </label>
 
     <div class="flex flex-wrap gap-2 text-sm">
-      <a class="btn-secondary px-3 py-2 text-sm" href={link} target="_blank" rel="noopener"
-        >Preview</a
-      >
-      <button class="btn-secondary px-3 py-2 text-sm" disabled={busy} onclick={renew}
-        >New link</button
-      >
+      <a class="btn-secondary px-3 py-2 text-sm" href={link} target="_blank" rel="noopener">
+        Preview
+      </a>
+      <button class="btn-secondary px-3 py-2 text-sm" disabled={busy} onclick={renew}>
+        New link
+      </button>
       <button
         class="btn px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
         disabled={busy}
-        onclick={stop}>{confirmStop ? 'Tap again to stop' : 'Stop sharing'}</button
+        onclick={stop}
       >
+        {confirmStop ? 'Tap again to stop' : 'Stop sharing'}
+      </button>
     </div>
   {/if}
   {#if message}<p class="text-sm text-zinc-500" role="status">{message}</p>{/if}

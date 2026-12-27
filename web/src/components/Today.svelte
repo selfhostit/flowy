@@ -121,9 +121,9 @@
 <div class="grid grid-cols-7 gap-1 text-center">
   {#each week as d (d)}
     <button class="flex flex-col items-center gap-1" onclick={() => onlog(toIso(d))}>
-      <span class="text-xs text-zinc-500 {d === now ? 'font-bold text-brand-600' : ''}"
-        >{label(d)}</span
-      >
+      <span class="text-xs text-zinc-500 {d === now ? 'font-bold text-brand-600' : ''}">
+        {label(d)}
+      </span>
       <DayDot day={d} today={d === now} />
     </button>
   {/each}

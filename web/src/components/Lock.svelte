@@ -70,8 +70,8 @@
       <button class="btn-secondary" onclick={signOut}>Sign out</button>
     </div>
   {:else}
-    <button class="mt-6 text-sm text-zinc-500 underline" onclick={() => (forgot = true)}
-      >Forgot your PIN?</button
-    >
+    <button class="mt-6 text-sm text-zinc-500 underline" onclick={() => (forgot = true)}>
+      Forgot your PIN?
+    </button>
   {/if}
 </main>
