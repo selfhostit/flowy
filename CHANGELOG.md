@@ -5,6 +5,7 @@ What changed in each release of Flowy. Installs update to the newest release; se
 
 ## Unreleased
 
+- github/codeql-action 4.39.7 in the workflows, which fixes GHSA-r4rr-x8p7-qv2x.
 - Images are built with the Go version in `backend/go.mod` (now 1.27.5) instead of the
   one in the build image, so a Go security fix reaches the image with the go.mod bump.
 - Go 1.27.5 and golang.org/x/net 0.64.0 (with x/crypto 0.60.0, x/sync 0.25.0, x/sys
